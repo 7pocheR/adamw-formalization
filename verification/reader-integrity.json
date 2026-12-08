@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "annotation_edition": "2026-10-30",
+  "publication_date": "2026-12-09",
+  "annotations": 214,
+  "embedded_sources": 51,
+  "original_annotations_sha256": "97ff54cc415de0901e530791090d6826bf15080b7caeecef5f6b7848fb859c76",
+  "published_annotations_sha256": "97ff54cc415de0901e530791090d6826bf15080b7caeecef5f6b7848fb859c76",
+  "original_embedded_sources_sha256": "849c049097695817848dd21af9acd681e68e4ec5fcf815bf09a4798447fe7692",
+  "published_embedded_sources_sha256": "849c049097695817848dd21af9acd681e68e4ec5fcf815bf09a4798447fe7692",
+  "original_html_sha256": "edab2409c296643d0fb0cc4ea765d3a6591a78e4a803e00b167095293cbd3363",
+  "public_html_sha256": "416aafd68e15277b16415eefce6cfe5c382747d6c8dbac79acc1710e7bc6fb59",
+  "annotated_pdf_sha256": "0b5621fa2f05d2e7c21c750e26a2c323dd5c49a37518d858f668a65a9dc550c3",
+  "packaging_changes": [
+    "A local Python executable path is written as python3.",
+    "Supplemental verification summary omits machine-specific compiler invocation and job paths."
+  ],
+  "scientific_annotations_unchanged": true,
+  "embedded_lean_sources_unchanged": true
+}

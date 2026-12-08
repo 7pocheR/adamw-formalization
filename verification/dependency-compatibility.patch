@@ -1,0 +1,227 @@
+--- a/FloatLib/Floats/ExecFloat/Backends/Generic/QuotientRound/GeneralProof.lean
++++ b/FloatLib/Floats/ExecFloat/Backends/Generic/QuotientRound/GeneralProof.lean
+@@ -47,7 +47,7 @@
+   rw [← UInt64.toNat_inj]
+   simp only [UInt64.toNat_and, UInt64.toNat_ofNat', UInt64.toNat_zero]
+   norm_num [UInt64.size]
+-  rw [and_two_eq_zero]
++  rw [show (2 : UInt64).toNat = 2 from rfl, and_two_eq_zero]
+   omega
+ 
+ private theorem roundEvenDoubled_eq (doubled den : Nat) :
+--- a/FloatLib/Floats/Formats/BinaryInterchange/Configured/Storage/Core.lean
++++ b/FloatLib/Floats/Formats/BinaryInterchange/Configured/Storage/Core.lean
+@@ -10,7 +10,7 @@
+ public import FloatLib.Floats.ExecFloat.Backends.WideLimb.Core.Runtime
+ public import FloatLib.Floats.Formats.BinaryInterchange.Model.Carrier
+ public import FloatLib.Numerics.Representations.StaticStorage
+-public import Mathlib.Basic.Real.Basic
++public import Mathlib.Data.Real.Basic
+ public import FloatLib.Numerics.Core.Representation
+ 
+ /-!
+--- a/FloatLib/Floats/Formats/BinaryInterchange/Operations/TotalOrder/Runtime.lean
++++ b/FloatLib/Floats/Formats/BinaryInterchange/Operations/TotalOrder/Runtime.lean
+@@ -7,7 +7,7 @@
+ module
+ 
+ public import FloatLib.Floats.Formats.BinaryInterchange.Model.ExactValue
+-public import Mathlib.Order.Prod.Lex.Basic
++public import Mathlib.Data.Prod.Lex
+ public import FloatLib.Numerics.Exact.Dyadic.Comparison.Runtime
+ 
+ /-!
+--- a/FloatLib/Floats/Formats/Flocq/Theory/Rounding/Predicates.lean
++++ b/FloatLib/Floats/Formats/Flocq/Theory/Rounding/Predicates.lean
+@@ -6,7 +6,7 @@
+ 
+ module
+ 
+-public import Mathlib.Basic.Real.Basic
++public import Mathlib.Data.Real.Basic
+ public import Mathlib.Order.Bounds.Basic
+ 
+ /-!
+--- a/FloatLib/Floats/Formats/Posit/Rounding/Real.lean
++++ b/FloatLib/Floats/Formats/Posit/Rounding/Real.lean
+@@ -8,7 +8,7 @@
+ 
+ public import FloatLib.Floats.Formats.Posit.Rounding.Runtime
+ public import FloatLib.Floats.Formats.Posit.Rounding.Proof
+-public import Mathlib.Basic.Real.Basic
++public import Mathlib.Data.Real.Basic
+ import Mathlib.Tactic.Linarith
+ 
+ /-!
+--- a/FloatLib/Floats/Interval/ERealCoercions.lean
++++ b/FloatLib/Floats/Interval/ERealCoercions.lean
+@@ -7,7 +7,7 @@
+ module
+ 
+ public import Mathlib.Data.EReal.Basic
+-public import Mathlib.Basic.Real.Basic
++public import Mathlib.Data.Real.Basic
+ 
+ /-!
+ # Coercion lemmas for `ℝ → EReal`
+--- a/FloatLib/Floats/Interval/RealBounds.lean
++++ b/FloatLib/Floats/Interval/RealBounds.lean
+@@ -7,7 +7,7 @@
+ module
+ 
+ public import FloatLib.Numerics.Enclosure.Interval.Bounds
+-public import Mathlib.Basic.Real.Basic
++public import Mathlib.Data.Real.Basic
+ 
+ /-!
+ # Real interval corner bounds
+--- a/FloatLib/Numerics/Capabilities/Elementary.lean
++++ b/FloatLib/Numerics/Capabilities/Elementary.lean
+@@ -12,7 +12,7 @@
+ public import Mathlib.Analysis.Real.Sqrt
+ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+-public import Mathlib.Basic.Real.Basic
++public import Mathlib.Data.Real.Basic
+ 
+ /-!
+ # Elementary scalar capabilities
+--- a/FloatLib/Numerics/Enclosure/Interval/Real.lean
++++ b/FloatLib/Numerics/Enclosure/Interval/Real.lean
+@@ -9,7 +9,7 @@
+ public import FloatLib.Numerics.Enclosure.Interval.Proof
+ public import Mathlib.Data.Rat.Cast.Lemmas
+ public import Mathlib.Data.Rat.Cast.Order
+-public import Mathlib.Basic.Real.Basic
++public import Mathlib.Data.Real.Basic
+ 
+ /-!
+ # Real meaning of rationally computed endpoint enclosures
+--- a/FloatLib/Numerics/Enclosure/Rational/Proof.lean
++++ b/FloatLib/Numerics/Enclosure/Rational/Proof.lean
+@@ -7,7 +7,7 @@
+ module
+ 
+ public import FloatLib.Numerics.Enclosure.Rational.Runtime
+-public import Mathlib.Basic.Real.Basic
++public import Mathlib.Data.Real.Basic
+ import Mathlib.Data.Rat.Cast.Lemmas
+ import Mathlib.Tactic.Linarith
+ import Mathlib.Tactic.NormNum
+--- a/FloatLib/Numerics/Exact/Dyadic/Real.lean
++++ b/FloatLib/Numerics/Exact/Dyadic/Real.lean
+@@ -7,7 +7,7 @@
+ module
+ 
+ public import FloatLib.Numerics.Exact.Dyadic.Basic
+-public import Mathlib.Basic.Real.Basic
++public import Mathlib.Data.Real.Basic
+ 
+ /-!
+ # Real values of exact dyadics
+--- a/FloatLib/Numerics/Reduction/Error.lean
++++ b/FloatLib/Numerics/Reduction/Error.lean
+@@ -7,7 +7,7 @@
+ module
+ 
+ public import FloatLib.Numerics.Reduction.Tree
+-public import Mathlib.Basic.Real.Basic
++public import Mathlib.Data.Real.Basic
+ import Mathlib.Tactic.Linarith.Frontend
+ import Mathlib.Tactic.Ring.RingNF
+ 
+--- a/NN/Backend/LibTorch.lean
++++ b/NN/Backend/LibTorch.lean
+@@ -139,7 +139,7 @@
+ 
+ end Internal
+ 
+-open Internal
++open _root_.NN.Backend.LibTorch.Internal
+ 
+ /-- LibTorch CUDA batched/matrix multiplication. -/
+ def matmul : KernelCapsule :=
+--- a/NN/Backend/Reference.lean
++++ b/NN/Backend/Reference.lean
+@@ -101,7 +101,7 @@
+ 
+ end Internal
+ 
+-open Internal
++open _root_.NN.Backend.Reference.Internal
+ 
+ /-- Reference ReLU activation. -/
+ def relu : KernelCapsule :=
+--- a/NN/Data/IO/Csv.lean
++++ b/NN/Data/IO/Csv.lean
+@@ -25,7 +25,7 @@
+ namespace Data
+ namespace IO
+ 
+-open Internal
++open _root_.TorchLean.Data.IO.Internal
+ 
+ /--
+ Options for the CSV parser in this module.
+--- a/NN/Data/IO/Npy.lean
++++ b/NN/Data/IO/Npy.lean
+@@ -34,7 +34,7 @@
+ namespace Data
+ namespace IO
+ 
+-open Internal
++open _root_.TorchLean.Data.IO.Internal
+ 
+ /--
+ In-memory representation of a loaded `.npy` file in TorchLean's supported subset.
+--- a/NN/Kernel/Cuda.lean
++++ b/NN/Kernel/Cuda.lean
+@@ -794,7 +794,7 @@
+ 
+ end Internal
+ 
+-open Internal
++open _root_.NN.Kernel.Cuda.Internal
+ 
+ /-- Emit one independent output calculation with exact bit-pattern scalar literals.
+ 
+--- a/NN/Kernel/Cuda/Correctness.lean
++++ b/NN/Kernel/Cuda/Correctness.lean
+@@ -419,7 +419,7 @@
+   have hBounds := Internal.lower_bounds block names first hNames
+   exact Internal.eval_frame arithmetic read _ first hBounds.2.2 locals after hResult s other hBefore
+ 
+-open Internal
++open _root_.NN.Kernel.Cuda.Internal
+ 
+ /-- Allocating scoped blocks into named statements preserves their result and checked errors.
+ 
+--- a/NN/Tensor/Internal/Elab/Native/Pack/Dispatch.lean
++++ b/NN/Tensor/Internal/Elab/Native/Pack/Dispatch.lean
+@@ -5,7 +5,7 @@
+ -/
+ module
+ 
+-public import Mathlib.Basic.Logic.Basic
++public import Mathlib.Logic.Basic
+ public import NN.Tensor.Internal.Laws.PackIndex
+ public import NN.Tensor.Internal.Elab.Einsum.Kernel.Index
+ public meta import NN.Tensor.Internal.Elab.Native.Pull -- shake: keep
+--- a/NN/Tensor/Internal/Representation/Storage.lean
++++ b/NN/Tensor/Internal/Representation/Storage.lean
+@@ -52,12 +52,13 @@
+     value
+ termination_by length - index.toNat
+ decreasing_by
++  have hIndexNat := USize.lt_iff_toNat_lt.mp hIndex
+   have hNextFits : index.toNat + 1 < USize.size := by
+     have hBoundFits := USize.toNat_lt_size bound
+-    lia
++    omega
+   simp only [USize.toNat_add, USize.toNat_one,
+     Nat.mod_eq_of_lt hNextFits]
+-  lia
++  omega
+ 
+ /--
+ Fold over `Fin length` with a platform-native loop counter.

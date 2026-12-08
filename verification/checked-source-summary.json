@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "validation_date": "2026-10-27",
+  "published_date": "2026-12-09",
+  "status": "Retained successful compiler results; source hashes rechecked for publication.",
+  "scope": "Compilation and both exhaustive imported-constant axiom audits only. Explicit hypotheses, scientific/source adequacy, execution authentication and milestone acceptance remain separate.",
+  "project_modules": 365,
+  "compiler_targets": 366,
+  "passed_targets": 366,
+  "audit": {
+    "modules": 365,
+    "constants": 37857,
+    "lexical_modules": 184,
+    "lexical_names": 5519,
+    "ordinary_checks": 43,
+    "all_axioms_standard": true
+  },
+  "paper_audit": {
+    "modules": 177,
+    "constants": 16975,
+    "lexical_modules": 103,
+    "lexical_names": 3773,
+    "ordinary_checks": 43,
+    "all_axioms_standard": true
+  },
+  "private_constants": 2987,
+  "project_object_reuse": 0,
+  "compiler_seconds": 3415.211,
+  "source_manifest_sha256": "28bd12d97bd77eb4cfbd6d4467700fb1e0b672562e084ecdc6f16a1ee67c3919",
+  "original_verification_record_sha256": "3cae1b835258c3ad9f4d5928af0ba8bc8ce1734a7647863972ce92e6b887546e",
+  "annotation_supplement": {
+    "validation_date": "2026-10-28",
+    "modules": 2,
+    "axiom_reports": 14,
+    "status": "passed"
+  },
+  "publication_checks": {
+    "all_365_current_project_sources_match_checked_snapshot": true,
+    "all_868_dependency_sources_match_checked_snapshot": true,
+    "supplement_sources_match_checked_manifest": true,
+    "new_complete_compilation_performed": false
+  }
+}
