@@ -30,9 +30,19 @@ Lean.
   aggregation, checkpoint selection and comparison rules. Theorems derive
   quantitative consequences from the supplied surfaces and curves, while
   counterexamples identify stronger conclusions those observations do not imply.
-- **A separately designated modern implementation.** Lean/TorchLean components
-  relate optimizer updates and returned measurements to their formal meanings,
-  with explicit assumptions about native operations and execution evidence.
+- **Code and algorithm correspondence.** The
+  [AdamW correspondence theorem](formal/ModernAdamTensor.lean#L367) proves that
+  TorchLean’s defined AdamW update implements the paper recurrence in exact-real
+  semantics, including parameters, both moments and the step counter, with
+  matching coefficients and the specified learning-rate/decay scaling. The
+  [theorem for all trainable coordinates](formal/ModernClassifierOptimizerCoherence.lean#L608)
+  composes this result across all trainable coordinates of a successful call
+  under a common configuration and counter. Parallel results cover Adam, SGD
+  and SGDW.
+- **Program results and measurements.** For designated Lean/TorchLean program
+  calls and their returned values, theorems derive the meanings of training loss,
+  classification error and paired comparisons, retaining the specified inputs,
+  protocol and native-operation assumptions.
 
 Useful source entry points:
 
@@ -41,23 +51,11 @@ Useful source entry points:
 | Optimizer definitions | [Optimizer](formal/AdamW/Optimizer.lean) |
 | Adam and AdamW inequivalence | [AdamInequivalence](formal/AdamW/AdamInequivalence.lean) |
 | Scheduled SGD correspondence | [SGDScheduledTransport](formal/AdamW/SGDScheduledTransport.lean) |
+| Optimizer code implements the paper updates | [ModernAdamTensor](formal/ModernAdamTensor.lean), [ModernClassifierOptimizerCoherence](formal/ModernClassifierOptimizerCoherence.lean) |
 | Paper arguments and their dependencies | [PaperArguments](formal/AdamW/PaperArguments.lean) |
 | Meaning of reported observations | [ExecutionReported](formal/AdamW/ExecutionReported.lean) |
 | Conditional experimental comparisons | [ReportedPerformanceComparisons](formal/AdamW/ReportedPerformanceComparisons.lean) |
 | Program execution and measurement relation | [ModernClassifierExecutionEvidence](formal/ModernClassifierExecutionEvidence.lean) |
-
-## Scope of the guarantees
-
-A checked proof establishes its formal conclusion under its stated hypotheses.
-Reported observations remain premises about the historical experiments. This
-companion does not authenticate those experiments or establish that every
-natural-language passage has been translated faithfully. The reader identifies
-partial translations, assumptions, missing evidence and unproved connections.
-
-The separately implemented synthetic classifier example completed one pass on
-one image at zero learning rate. That execution establishes a bounded runtime
-example; the full historical training experiment and the distinct six-file
-production experiment remain outside the demonstrated execution scope.
 
 ## Source version and verification
 
@@ -68,10 +66,9 @@ constants, and found only the standard Lean axioms `propext`, `Classical.choice`
 and `Quot.sound`. Two annotation modules were checked separately on October 28.
 The reader contains the October 30 annotation edition.
 
-For this publication, all 365 current project sources, both annotation modules
-and all 868 dependency sources were compared with their checked manifests.
-The original proof bodies are unchanged. The full proof compilation was not
-repeated during publication. See the [verification summary](verification/checked-source-summary.json),
+The public snapshot preserves those checked proof bodies. Publication checks
+matched all 365 current project sources, both annotation modules and all 868
+dependency sources to their checked manifests. See the [verification summary](verification/checked-source-summary.json),
 [source manifest](verification/source-manifest.json), and
 [reader integrity record](verification/reader-integrity.json).
 
@@ -92,9 +89,7 @@ lake exe cache get
 lake build
 ```
 
-The build includes the full selected project and dependency source closure.
-It can require substantial memory and time. It checks Lean declarations and
-proofs; it does not launch training experiments or build a native GPU backend.
+The default target checks the full selected project and dependency source closure.
 
 Pins are retained in `lean-toolchain` and `lake-manifest.json`: Lean
 `v4.34.0-rc1`, Mathlib `ffbfefaec67d01d561affd800125a281db8bb7f3`,
@@ -106,9 +101,6 @@ sources are included, with their compatibility changes already applied.
 
 Formal companion: [Junyu Ren](https://jy332433.github.io/).
 Original paper: Ilya Loshchilov and Frank Hutter, ICLR 2019.
-The annotated paper retains the original authors’ text and attribution; it is a
-separate scholarly companion and does not imply their endorsement.
-
-TorchLean and FloatLib retain their respective [MIT licenses](licenses/).
-Those licenses apply to the corresponding third-party sources, not to the
-original paper. Mathlib and Lean retain their own upstream licenses.
+The annotated paper retains the original authors’ text and attribution.
+Included TorchLean and FloatLib sources retain their respective
+[MIT licenses](licenses/). Mathlib and Lean retain their upstream licenses.
